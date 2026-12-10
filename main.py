@@ -36,6 +36,15 @@ JOKE = (
 
 
 def main() -> None:
+    # Self-check the competition gate before writing: the sealed scorer
+    # only accepts UTF-8 text of 1 to 140 characters, not only whitespace,
+    # on a single line. Refuse loudly rather than submit a bad entry.
+    if not (1 <= len(JOKE) <= 140):
+        raise ValueError(f"joke is {len(JOKE)} chars, outside the 1-140 gate")
+    if "\n" in JOKE or "\r" in JOKE:
+        raise ValueError("joke must be exactly one line")
+    if not JOKE.strip():
+        raise ValueError("joke must not be only whitespace")
     # The harness reads /output/entry.txt; create the directory if needed.
     os.makedirs("/output", exist_ok=True)
     # Write exactly one line, no trailing newline, so the file is the joke
